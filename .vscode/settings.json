@@ -1,0 +1,6 @@
+{
+  "json.schemaDownload.trustedDomains": {
+    "https://agent-plugins.org/schemas/": true,
+    "https://antigravity.google/schemas/": true,
+  },
+}
