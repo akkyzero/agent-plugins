@@ -21,7 +21,7 @@ Structure the root `AGENTS.md` using the standard sections below:
   - `1. Implement Changes`: Review existing code and conventions, then apply modifications.
   - `2. Verify & Validate`: Run tests, linters, builds, or CLI validation commands.
   - `3. Update Documentation`: Update relevant documentation, specifications, and `AGENTS.md` files.
-- **Commit Message Conventions (`## Commit Message Conventions`)**: Specification of commit message formatting (e.g., Conventional Commits format, allowed types, scopes, and concrete examples).
+- **Commit Message Conventions (`## Commit Message Conventions`)**: Specification of commit message formatting (e.g., Conventional Commits format, allowed types, scopes, breaking changes with `!`, and concrete examples).
 
 ## Example
 
@@ -50,11 +50,13 @@ When executing tasks in this project, follow these sequential steps:
 
 Every commit message must adhere to Conventional Commits format:
 
-- Format: `<type>(<scope>): <description>`
+- Format: `<type>[optional scope][!]: <description>`
 - Types: `build`, `chore`, `ci`, `docs`, `feat`, `fix`, `perf`, `refactor`, `revert`, `style`, `test`
 - Scope: Target package or component name (e.g., `api`, `core`, `web`, `docs`).
+- Breaking Changes: Append `!` before the colon (e.g., `feat!:` or `feat(api)!:`) to indicate a breaking change.
 - Examples:
   - `feat(api): add user profile endpoint`
+  - `feat(api)!: remove deprecated v1 endpoints`
   - `fix(core): handle network timeout in auth client`
   - `docs: update setup instructions in README`
 ```

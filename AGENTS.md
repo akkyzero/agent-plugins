@@ -43,12 +43,14 @@ When executing tasks in this project, follow these sequential steps:
 
 Every commit message must adhere to Conventional Commits format:
 
-- **Format**: `<type>(<scope>): <description>`
+- **Format**: `<type>[optional scope][!]: <description>`
 - **Types**: `chore`, `docs`, `feat`, `fix`, `refactor`, `revert`, `style`
   - Even when editing Markdown files, updates to functional plugin components (such as `skills/`, `rules/`, and their reference guides) should use `feat` or `fix` (or `refactor`) rather than `docs`. Reserve `docs` for non-functional documentation such as `README.md` and `AGENTS.md`.
 - **Scope**: Typically the target plugin name (e.g., `antigravity-basics`, `basics`, `configs`, `docs`, `schemastore`, `xcode`).
+- **Breaking Changes**: Append `!` before the colon (e.g., `feat!:` or `feat(configs)!:`) to indicate a breaking change.
 - **Examples**:
   - `feat(configs): support updating config files for ...`
+  - `feat(configs)!: remove legacy configuration format`
   - `fix(docs): fix MCP tool list in ...`
   - `docs(basics): update README for ...`
   - `style: format plugin manifests`
