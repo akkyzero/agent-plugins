@@ -63,29 +63,49 @@ Exclude Git-tracked, automatically generated files from workspace search to elim
 
 Configure settings specific to installed extensions:
 
-### JSON / Schema Trust
+### JSON
 
-When configuration files reference remote JSON Schemas, add the schema domain to `json.schemaDownload.trustedDomains`:
+#### Schema Trust (`json.schemaDownload.trustedDomains`)
 
-- **`"https://docs.renovatebot.com/renovate-schema.json": true`**
-  - **When to specify**: Projects configuring Renovate (e.g., `.renovaterc.jsonc` referencing the remote Renovate schema).
-  - **When to omit**: Projects not using Renovate.
+When configuration files reference remote JSON Schemas, add every remote schema URL or domain prefix to `json.schemaDownload.trustedDomains`, **except** for the URLs and domains that VS Code trusts by default:
 
-  ```jsonc
-  "json.schemaDownload.trustedDomains": {
-    "https://docs.renovatebot.com/renovate-schema.json": true,
-  }
-  ```
+- **When to specify**: Projects referencing any remote JSON Schema outside VS Code's default trusted list (e.g., `https://docs.renovatebot.com/renovate-schema.json` for Renovate).
+- **When to omit**: Projects that only use local schemas or remote schemas under the default trusted URLs and domains.
 
-- **`"https://antigravity.google/schemas/": true`**
-  - **When to specify**: Projects defining Antigravity configurations (e.g., `plugin.json` referencing Antigravity schemas).
-  - **When to omit**: Projects not configuring Antigravity schemas.
+VS Code trusts the following schema URLs and domain prefixes by default, so omit them from `json.schemaDownload.trustedDomains`:
 
-  ```jsonc
-  "json.schemaDownload.trustedDomains": {
-    "https://antigravity.google/schemas/": true,
-  }
-  ```
+- `https://schemastore.azurewebsites.net/`
+- `https://raw.githubusercontent.com/microsoft/vscode/`
+- `https://raw.githubusercontent.com/devcontainers/spec/`
+- `https://www.schemastore.org/`
+- `https://json.schemastore.org/`
+- `https://spec.openapis.org/`
+- `https://json-schema.org/`
+- `https://developer.microsoft.com/json-schemas/`
+
+```jsonc
+"json.schemaDownload.trustedDomains": {
+  "https://docs.renovatebot.com/renovate-schema.json": true,
+}
+```
+
+#### Schemas (`json.schemas`)
+
+In VS Code, applying a JSON Schema that does not specify `allowTrailingCommas` causes trailing comma warnings even in `jsonc` files. When using Zed, configure `json.schemas` to permit trailing commas for `.zed/*.json`:
+
+- **When to specify**: Projects maintaining Zed editor configurations (`.zed/*.json`).
+- **When to omit**: Projects that do not configure or commit settings for Zed.
+
+```jsonc
+"json.schemas": [
+  {
+    "fileMatch": [".zed/*.json"],
+    "schema": {
+      "allowTrailingCommas": true,
+    },
+  },
+]
+```
 
 ### Python
 
@@ -217,6 +237,7 @@ A representative `.vscode/settings.json` configuration combining baseline, exten
   "files.associations": { ".zed/*.json": "jsonc" },
   "search.exclude": { "**/*.lock": true },
   "json.schemaDownload.trustedDomains": { "https://docs.renovatebot.com/renovate-schema.json": true },
+  "json.schemas": [{ "fileMatch": [".zed/*.json"], "schema": { "allowTrailingCommas": true } }],
   "[css][html][json][jsonc][markdown]": {
     "editor.defaultFormatter": "oxc.oxc-vscode",
     "editor.formatOnPaste": true,
