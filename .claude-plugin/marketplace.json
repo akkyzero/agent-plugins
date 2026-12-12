@@ -1,0 +1,30 @@
+{
+  "$schema": "https://www.schemastore.org/claude-code-marketplace",
+  "name": "agent-plugins",
+  "description": "A collection of plugins that provide fundamental functionalities for the agent.",
+  "owner": {
+    "name": "Me"
+  },
+  "plugins": [
+    {
+      "name": "basics",
+      "source": "./plugins/basics"
+    },
+    {
+      "name": "configs",
+      "source": "./plugins/configs"
+    },
+    {
+      "name": "docs",
+      "source": "./plugins/docs"
+    },
+    {
+      "name": "schemastore",
+      "source": "./plugins/schemastore"
+    },
+    {
+      "name": "xcode",
+      "source": "./plugins/xcode"
+    }
+  ]
+}

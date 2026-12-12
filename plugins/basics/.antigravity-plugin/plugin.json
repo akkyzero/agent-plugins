@@ -1,0 +1,8 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "basics",
+  "displayName": "Basics",
+  "version": "1.0.0",
+  "description": "A basic plugin that provides fundamental functionalities for the agent.",
+  "logo": "./assets/icon.svg"
+}

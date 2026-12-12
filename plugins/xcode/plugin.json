@@ -1,0 +1,6 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "xcode",
+  "version": "1.0.0",
+  "description": "Integration with Apple Xcode MCP bridge for Apple platform development."
+}

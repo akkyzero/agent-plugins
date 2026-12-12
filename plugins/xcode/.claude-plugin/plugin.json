@@ -1,0 +1,6 @@
+{
+  "$schema": "https://www.schemastore.org/claude-code-plugin-manifest",
+  "name": "xcode",
+  "version": "1.0.0",
+  "description": "Integration with Apple Xcode MCP bridge for Apple platform development."
+}

@@ -1,0 +1,237 @@
+# Workspace Settings
+
+This reference provides configuration guidelines, baseline options, extension-specific settings, language-scoped formatting rules, and configuration examples for Visual Studio Code workspace settings (`.vscode/settings.json`).
+
+## When to Use
+
+Apply this reference whenever:
+
+- Setting up or reviewing `.vscode/settings.json`.
+- Configuring workspace-level formatting, linters, file associations, and search exclusions.
+
+## Target File
+
+- `.vscode/settings.json`
+
+## Guidelines
+
+- **Include only what is needed**: Add settings and language blocks only for tools, languages, and extensions active in the project.
+- **Omit JSON Schema**: Omit `$schema` because no JSON Schema exists for `.vscode/settings.json`.
+- **Scope formatting and code actions**: Do not configure formatters, format-on-save, or code actions globally. Always scope them to language blocks (`"[<language>]"`). Combine multiple languages sharing the same configuration into a single concatenated block (e.g., `"[json][jsonc]"`).
+- **Strict ordering**:
+  1. Base settings (`files.associations`, `search.exclude`)
+  2. Extension-specific settings (`json.*`, `python.*`, `ty.*`, `yaml.*`)
+  3. Language-scoped configuration blocks (`"[...]"`), sorted alphabetically by primary language ID
+
+## 1. Baseline Settings
+
+Configure baseline workspace settings by selecting only the patterns applicable to your project. Separate each setting and determine whether to specify or omit it based on the following criteria:
+
+### File Associations (`files.associations`)
+
+Associate JSON files allowing comments with the `jsonc` language mode:
+
+- **`".zed/*.json": "jsonc"`**
+  - **When to specify**: Projects maintaining Zed editor configurations (e.g., `.zed/settings.json`, `.zed/keymap.json`).
+  - **When to omit**: Projects that do not configure or commit settings for Zed.
+
+```jsonc
+"files.associations": {
+  ".zed/*.json": "jsonc",
+}
+```
+
+### Search Exclusions (`search.exclude`)
+
+Exclude Git-tracked, automatically generated files from workspace search to eliminate search noise:
+
+- **`"**/*.lock": true`**
+  - **When to specify**: Projects that track generated lockfiles (e.g., `bun.lock`, `package-lock.json`, `pnpm-lock.yaml`, `Cargo.lock`, `uv.lock`).
+  - **When to omit**: Projects without tracked lockfiles.
+- **`"**/Package.resolved": true`**
+  - **When to specify**: Swift / Xcode projects tracking Swift Package Manager resolution files.
+  - **When to omit**: Non-Swift projects, or projects not using Swift Package Manager.
+
+```jsonc
+"search.exclude": {
+  "**/*.lock": true,
+  "**/Package.resolved": true,
+}
+```
+
+## 2. Extension-Specific Settings
+
+Configure settings specific to installed extensions:
+
+### JSON / Schema Trust
+
+When configuration files reference remote JSON Schemas, add the schema domain to `json.schemaDownload.trustedDomains`:
+
+- **`"https://docs.renovatebot.com/renovate-schema.json": true`**
+  - **When to specify**: Projects configuring Renovate (e.g., `.renovaterc.jsonc` referencing the remote Renovate schema).
+  - **When to omit**: Projects not using Renovate.
+
+  ```jsonc
+  "json.schemaDownload.trustedDomains": {
+    "https://docs.renovatebot.com/renovate-schema.json": true,
+  }
+  ```
+
+- **`"https://antigravity.google/schemas/": true`**
+  - **When to specify**: Projects defining Antigravity configurations (e.g., `plugin.json` referencing Antigravity schemas).
+  - **When to omit**: Projects not configuring Antigravity schemas.
+
+  ```jsonc
+  "json.schemaDownload.trustedDomains": {
+    "https://antigravity.google/schemas/": true,
+  }
+  ```
+
+### Python
+
+Use the default language server:
+
+```jsonc
+"python.languageServer": "Default"
+```
+
+### ty
+
+Disable duplicate language services when using Astral's `ty` as a type checker:
+
+```jsonc
+"ty.disableLanguageServices": true
+```
+
+### YAML
+
+Disable duplicate YAML schema detection on GitHub Actions workflow files so it does not overlap with the GitHub Actions extension (`github.vscode-github-actions`):
+
+- **When to specify**: Projects configuring GitHub Actions workflows (`.github/workflows/*.yml`).
+- **When to omit**: Projects without GitHub Actions workflows.
+
+```jsonc
+"yaml.disableSchemaDetection": ".github/workflows/*.yml"
+```
+
+## 3. Language-Specific Settings (`"[<language>]"`)
+
+Configure formatting and save actions per language to prevent unintended effects on other files. Combine multiple languages sharing the same settings into a single concatenated block.
+
+Select only the active languages from the supported list:
+
+`astro` / `css` / `github-actions-workflow` / `graphql` / `html` / `json` / `jsonc` / `markdown` / `python` / `rust` / `svelte` / `toml` / `typescript`
+
+Common scoped settings include:
+
+- `editor.formatOnSave`: `true`
+- `editor.formatOnPaste`: `true`
+
+### Oxc (Oxlint & Oxfmt)
+
+Used for formatting across: `astro`, `css`, `github-actions-workflow`, `graphql`, `html`, `json`, `jsonc`, `markdown`, `svelte`, `typescript`.
+
+Separate configuration blocks based on whether the file type is supported by Oxlint:
+
+- **Oxlint-supported languages (`svelte`, `typescript`)**: Configure both formatting and `"source.fixAll.oxc"`:
+  - `editor.defaultFormatter`: `"oxc.oxc-vscode"`
+  - `editor.codeActionsOnSave`: `"source.fixAll.oxc": "always"`
+
+  ```jsonc
+  "[svelte][typescript]": {
+    "editor.codeActionsOnSave": {
+      "source.fixAll.oxc": "always",
+    },
+    "editor.defaultFormatter": "oxc.oxc-vscode",
+    "editor.formatOnPaste": true,
+    "editor.formatOnSave": true,
+  }
+  ```
+
+- **Formatting-only languages (`astro`, `css`, `github-actions-workflow`, `graphql`, `html`, `json`, `jsonc`, `markdown`)**: Configure formatting without `"source.fixAll.oxc"`:
+  - `editor.defaultFormatter`: `"oxc.oxc-vscode"`
+
+  ```jsonc
+  "[astro][css][github-actions-workflow][graphql][html][json][jsonc][markdown]": {
+    "editor.defaultFormatter": "oxc.oxc-vscode",
+    "editor.formatOnPaste": true,
+    "editor.formatOnSave": true,
+  }
+  ```
+
+### Python (Ruff)
+
+Used for: `python`
+
+- `editor.defaultFormatter`: `"charliermarsh.ruff"`
+- `editor.codeActionsOnSave`:
+  - `"source.fixAll.ruff": "always"`
+  - `"source.organizeImports.ruff": "always"`
+
+```jsonc
+"[python]": {
+  "editor.codeActionsOnSave": {
+    "source.fixAll.ruff": "always",
+    "source.organizeImports.ruff": "always",
+  },
+  "editor.defaultFormatter": "charliermarsh.ruff",
+  "editor.formatOnPaste": true,
+  "editor.formatOnSave": true,
+}
+```
+
+### Rust (rust-analyzer)
+
+Used for: `rust`
+
+- `editor.defaultFormatter`: `"rust-lang.rust-analyzer"`
+
+```jsonc
+"[rust]": {
+  "editor.defaultFormatter": "rust-lang.rust-analyzer",
+  "editor.formatOnPaste": true,
+  "editor.formatOnSave": true,
+}
+```
+
+### TOML (Tombi)
+
+Used as the default formatter for `toml` across all projects containing TOML files, regardless of the project's primary language or whether Oxc is used.
+
+- `editor.defaultFormatter`: `"tombi-toml.tombi"`
+
+```jsonc
+"[toml]": {
+  "editor.defaultFormatter": "tombi-toml.tombi",
+  "editor.formatOnPaste": true,
+  "editor.formatOnSave": true,
+}
+```
+
+## Configuration Example
+
+A representative `.vscode/settings.json` configuration combining baseline, extension, and language-scoped settings:
+
+```jsonc
+{
+  "files.associations": { ".zed/*.json": "jsonc" },
+  "search.exclude": { "**/*.lock": true },
+  "json.schemaDownload.trustedDomains": { "https://docs.renovatebot.com/renovate-schema.json": true },
+  "[css][html][json][jsonc][markdown]": {
+    "editor.defaultFormatter": "oxc.oxc-vscode",
+    "editor.formatOnPaste": true,
+    "editor.formatOnSave": true,
+  },
+  "[toml]": {
+    "editor.defaultFormatter": "tombi-toml.tombi",
+    "editor.formatOnPaste": true,
+    "editor.formatOnSave": true,
+  },
+  "[typescript]": {
+    "editor.codeActionsOnSave": { "source.fixAll.oxc": "always" },
+    "editor.defaultFormatter": "oxc.oxc-vscode",
+    "editor.formatOnPaste": true,
+    "editor.formatOnSave": true,
+  },
+}
+```

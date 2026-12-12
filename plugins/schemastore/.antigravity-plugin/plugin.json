@@ -1,0 +1,8 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "schemastore",
+  "displayName": "SchemaStore",
+  "version": "1.0.0",
+  "description": "Integration with the SchemaStore MCP server for JSON and YAML schema discovery.",
+  "logo": "./assets/icon.png"
+}

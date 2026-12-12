@@ -1,0 +1,8 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "docs",
+  "displayName": "Documentations",
+  "version": "1.0.0",
+  "description": "Technical documentation retrieval skills integrated with DeepWiki, MDN, Microsoft Learn, and Svelte MCP servers.",
+  "logo": "./assets/icon.svg"
+}

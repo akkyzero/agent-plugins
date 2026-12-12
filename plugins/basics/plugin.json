@@ -1,0 +1,6 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "basics",
+  "version": "1.0.0",
+  "description": "A basic plugin that provides fundamental functionalities for the agent."
+}

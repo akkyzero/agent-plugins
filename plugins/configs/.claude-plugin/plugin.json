@@ -1,0 +1,6 @@
+{
+  "$schema": "https://www.schemastore.org/claude-code-plugin-manifest",
+  "name": "configs",
+  "version": "1.0.0",
+  "description": "Configuration standards and skill for project initialization, editors, runtimes, linters, and tooling."
+}

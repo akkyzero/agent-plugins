@@ -1,0 +1,9 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "xcode",
+  "displayName": "Xcode",
+  "version": "1.0.0",
+  "description": "Integration with Apple Xcode MCP bridge for Apple platform development.",
+  "disabled": true,
+  "logo": "./assets/icon.png"
+}

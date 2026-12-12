@@ -1,0 +1,8 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "antigravity-basics",
+  "displayName": "Antigravity Basics",
+  "version": "1.0.0",
+  "description": "Antigravity-specific baseline rules, including hierarchical AGENTS.md loading.",
+  "logo": "./assets/icon.svg"
+}

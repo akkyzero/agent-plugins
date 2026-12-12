@@ -1,0 +1,6 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "schemastore",
+  "version": "1.0.0",
+  "description": "Integration with the SchemaStore MCP server for JSON and YAML schema discovery."
+}

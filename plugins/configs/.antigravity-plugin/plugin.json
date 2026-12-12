@@ -1,0 +1,8 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "configs",
+  "displayName": "Configurations",
+  "version": "1.0.0",
+  "description": "Configuration standards and skill for project initialization, editors, runtimes, linters, and tooling.",
+  "logo": "./assets/icon.svg"
+}

@@ -1,0 +1,6 @@
+{
+  "$schema": "https://www.schemastore.org/claude-code-plugin-manifest",
+  "name": "basics",
+  "version": "1.0.0",
+  "description": "A basic plugin that provides fundamental functionalities for the agent."
+}

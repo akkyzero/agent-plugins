@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "schemastore": {
+      "url": "https://mcp.schemastore.org/"
+    }
+  }
+}

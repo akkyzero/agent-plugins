@@ -1,0 +1,6 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "configs",
+  "version": "1.0.0",
+  "description": "Configuration standards and skill for project initialization, editors, runtimes, linters, and tooling."
+}

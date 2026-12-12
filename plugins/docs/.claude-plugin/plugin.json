@@ -1,0 +1,6 @@
+{
+  "$schema": "https://www.schemastore.org/claude-code-plugin-manifest",
+  "name": "docs",
+  "version": "1.0.0",
+  "description": "Technical documentation retrieval skills integrated with DeepWiki, MDN, Microsoft Learn, and Svelte MCP servers."
+}
