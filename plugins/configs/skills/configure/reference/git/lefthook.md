@@ -21,7 +21,7 @@ Apply this reference whenever:
 - **Local overrides**: Keep personal hook overrides in `.config/lefthook-local.yml` and `.lefthook-local/`, ensuring both are ignored in `.gitignore` (see [Git Ignore](gitignore.md)).
 - **Parallel execution**: Enable `parallel: true` in `pre-commit` (and inside `group` blocks where child jobs can run concurrently) so independent jobs run concurrently.
 - **Job grouping**: Use `group` with nested `jobs` to group subtasks of a single tool (e.g., `Tombi` -> `Formatter`, `Linter`) or Lefthook-only tool groups (e.g., `Oxc` -> `Oxlint`, `Oxfmt`). Do not include the group name inside nested job `name` values because Lefthook displays them together as `<Group> / <Job>`.
-- **Separate task definitions**: Do not hardcode project-specific task lists in this reference. Select the concrete `pre-commit` and `commit-msg` jobs matching the project's verified tech stack from [Tasks](../tasks/index.md) (such as [TypeScript Tasks](../tasks/typescript.md) and [Rust Tasks](../tasks/rust.md)), using each task's canonical name as the job `name` and preserving the unified execution order.
+- **Separate task definitions**: Do not hardcode project-specific task lists in this reference. Read [Tasks](../tasks/index.md) and the stack-specific catalog ([Rust Tasks](../tasks/rust.md), [Swift Tasks](../tasks/swift.md), or [TypeScript Tasks](../tasks/typescript.md)) to select the concrete `pre-commit` and `commit-msg` jobs matching the project's verified tech stack, preserving each task's exact command (including runner prefixes such as `bun run -b`), canonical job `name`, and unified execution order.
 - **Development dependencies**: Install `lefthook` as a development dependency from npm in TypeScript projects or from PyPI in Python projects, and run hook installation through the ecosystem's local package runner.
 
 ## 1. Configuration Structure
@@ -50,7 +50,7 @@ commit-msg:
       run: <commit-lint-command> $1
 ```
 
-Populate the `pre-commit` and `commit-msg` `jobs` entries with the Git hook tasks specified in [Tasks](../tasks/index.md), preserving their canonical names, grouping rules, and execution order.
+Populate the `pre-commit` and `commit-msg` `jobs` entries with the exact commands, canonical names, grouping rules, and execution order defined in [Tasks](../tasks/index.md) and the corresponding stack catalog ([Rust Tasks](../tasks/rust.md), [Swift Tasks](../tasks/swift.md), or [TypeScript Tasks](../tasks/typescript.md)).
 
 ## 2. Hook Mechanics
 
@@ -76,3 +76,10 @@ Install Lefthook as a development dependency and install the Git hooks using the
   uv add --dev lefthook
   uv run lefthook install
   ```
+
+## References
+
+- [Tasks](../tasks/index.md)
+- [Rust Tasks](../tasks/rust.md)
+- [Swift Tasks](../tasks/swift.md)
+- [TypeScript Tasks](../tasks/typescript.md)

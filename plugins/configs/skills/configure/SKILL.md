@@ -79,7 +79,7 @@ When writing commands for Git hooks, CI/CD workflows, or command examples:
 - **Use short aliases/abbreviations**: Use abbreviated forms for subcommands and commands (e.g., `bun i` instead of `bun install`).
 - **Combine short options**: Group single-character flags together whenever possible (e.g., `tar -xf ...` instead of `tar -x -f ...`).
 - **Bind option values with `=`**: Connect options to their arguments using `=` whenever supported (e.g., `-f=...` instead of `-f ...`).
-- **Run local packages via the project package runner**: Execute CLI tools installed as project-local dependencies from a registry (e.g., npm or PyPI) through the ecosystem's local package runner (`bun run -b <cmd>` for Bun/npm, `uv run <cmd>` for uv/PyPI) rather than ephemeral runners (`bunx`, `npx`, `uvx`) or bare binary names. Invoke commands directly only when the tool is not distributed on the ecosystem's registry or when the language lacks a project-local CLI package execution concept (e.g., Rust, Swift).
+- **Run local packages via the project package runner**: Whenever a CLI tool is distributed on the project's ecosystem registry (e.g., npm or PyPI), install it as a project-local development dependency and execute it through the ecosystem's local package runner (`bun run -b <cmd>` for Bun/npm, `uv run <cmd>` for uv/PyPI) rather than ephemeral runners (`bunx`, `npx`, `uvx`) or bare binary names, even if a global binary is present in the environment. Invoke commands directly only when the tool is not distributed on the ecosystem's registry or when the language lacks a project-local CLI package execution concept (e.g., Rust, Swift).
 
 ### Dependencies
 

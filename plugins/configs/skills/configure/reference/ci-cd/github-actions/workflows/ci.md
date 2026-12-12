@@ -20,7 +20,7 @@ Apply this reference whenever:
 - **Triggers and concurrency**:
   - **Standard configuration**: Trigger on `pull_request` and `push` to `branches: [main]`, canceling in-progress runs only on pull requests (`cancel-in-progress: ${{ github.event_name == 'pull_request' }}`).
   - **With Renovate `:automergeBranch`**: Include `renovate/**` in `push.branches` (`[main, renovate/**]`) and set `cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}` so superseded runs on `renovate/**` and PR branches are canceled while `main` runs always complete.
-- **Verification steps**: After checking out the repository and setting up required toolchains, populate dependency installation, verification, check, test, and build steps from [Tasks](../../../tasks/index.md) using each task's canonical step `name` and unified execution order.
+- **Verification steps**: After checking out the repository and setting up required toolchains, read [Tasks](../../../tasks/index.md) and the stack-specific task catalog ([Rust](../../../tasks/rust.md), [Swift](../../../tasks/swift.md), or [TypeScript](../../../tasks/typescript.md)) and populate dependency installation, verification, check, test, and build steps using the exact commands (including runner prefixes such as `bun run -b`), canonical step `name` values, and unified execution order defined there.
 
 ## 1. Workflow Structure
 
@@ -70,10 +70,13 @@ concurrency:
 
 ## 3. Verification Steps
 
-Populate the verification `steps` under `jobs.check` according to the project's verified stack in [Tasks](../../../tasks/index.md), applying each task's GitHub Actions command, exact step `name`, and unified execution order.
+Populate the verification `steps` under `jobs.check` by reading the project's verified stack catalog under [Tasks](../../../tasks/index.md) ([Rust](../../../tasks/rust.md), [Swift](../../../tasks/swift.md), or [TypeScript](../../../tasks/typescript.md)), applying each task's exact GitHub Actions command, canonical step `name`, and unified execution order.
 
 ## References
 
 - [GitHub Actions](../index.md)
 - [Renovate](../../renovate.md)
 - [Tasks](../../../tasks/index.md)
+- [Rust Tasks](../../../tasks/rust.md)
+- [Swift Tasks](../../../tasks/swift.md)
+- [TypeScript Tasks](../../../tasks/typescript.md)

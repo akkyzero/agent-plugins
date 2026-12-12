@@ -52,6 +52,10 @@ Select and configure the following standard tools when developing TypeScript pro
   - **When to Use**: Fast linting, type-aware checking, and code quality verification for TypeScript projects.
   - **Configuration Files**: `.oxlintrc.jsonc`
   - **Reference**: [Oxlint](oxlint/index.md)
+- **Tombi**
+  - **When to Use**: Formatting and linting TOML files (`.config/tombi.toml`) when TOML files are present, installed from npm as `@tombi-toml/cli` and executed via `bun run -b tombi`.
+  - **Configuration Files**: `.config/tombi.toml`
+  - **Reference**: [Tombi](../toml/tombi.md)
 
 ### 5. Git Hooks
 
@@ -77,11 +81,12 @@ Apply TypeScript configurations in the following sequential order after applying
 4. **[Oxfmt](oxfmt.md)**: Configures Oxfmt formatter settings and options in `.oxfmtrc.jsonc`. Refer to [Oxfmt](oxfmt.md) for detailed guidelines.
 5. **[Oxlint](oxlint/index.md)**: Configures Oxlint linter settings, plugins, rules, and options in `.oxlintrc.jsonc`. Refer to [Oxlint](oxlint/index.md) for detailed guidelines.
 6. **[Fallow](fallow.md)**: Configures Fallow dead-code and type-aware analysis settings in `.fallow.toml`. Refer to [Fallow](fallow.md) for detailed guidelines.
-7. **[Lefthook](../git/lefthook.md)**: Configures Git hooks in `.config/lefthook.yml`. Refer to [Lefthook](../git/lefthook.md) for detailed guidelines.
-8. **[commitlint](commitlint.md)**: Configures commitlint commit message linting in `.commitlintrc.json`. Refer to [commitlint](commitlint.md) for detailed guidelines.
+7. **[Tombi](../toml/tombi.md)**: Installs `@tombi-toml/cli` from npm as a development dependency and ensures `.config/tombi.toml` is configured when TOML files are present. Refer to [Tombi](../toml/tombi.md) for detailed guidelines.
+8. **[Lefthook](../git/lefthook.md)**: Configures Git hooks in `.config/lefthook.yml`. Refer to [Lefthook](../git/lefthook.md) for detailed guidelines.
+9. **[commitlint](commitlint.md)**: Configures commitlint commit message linting in `.commitlintrc.json`. Refer to [commitlint](commitlint.md) for detailed guidelines.
 
 ## Guidelines
 
 - **Modern module standards**: Enforce ECMAScript Modules (ESM) uniformly across runtimes, manifests, and tooling, avoiding legacy CommonJS conventions.
-- **Delegate to dedicated references**: Rely on specialized configuration references ([package.json](package.md), [Bun](bun.md), [TSConfig](tsconfig/index.md), [Oxfmt](oxfmt.md), [Oxlint](oxlint/index.md), [Fallow](fallow.md), [Lefthook](../git/lefthook.md), [commitlint](commitlint.md)) for granular file-level settings rather than defining ad-hoc configurations.
+- **Delegate to dedicated references**: Rely on specialized configuration references ([package.json](package.md), [Bun](bun.md), [TSConfig](tsconfig/index.md), [Oxfmt](oxfmt.md), [Oxlint](oxlint/index.md), [Fallow](fallow.md), [Tombi](../toml/tombi.md), [Lefthook](../git/lefthook.md), [commitlint](commitlint.md)) for granular file-level settings rather than defining ad-hoc configurations.
 - **Minimal configuration**: Include only the settings, fields, and dependencies actively needed by the project, avoiding unnecessary boilerplate.
