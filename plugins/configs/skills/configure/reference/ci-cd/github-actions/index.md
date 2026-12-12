@@ -8,12 +8,11 @@ Apply this reference whenever:
 
 - Setting up or reviewing GitHub Actions workflows in `.github/workflows/`.
 - Configuring Continuous Integration (CI) checks for pull requests and branch pushes.
-- Pinning and updating GitHub Actions dependencies via `.github/workflows/actions.lock`.
 
 ## Target Files
 
 - `.github/workflows/*.yml` (such as `.github/workflows/ci.yml`)
-- `.github/workflows/actions.lock`
+- `.github/workflows/actions.lock` (planned future migration; currently omitted until `actions-lock` supports Dependency Cooldown)
 
 ## Guidelines
 
@@ -31,11 +30,13 @@ Configures the baseline CI workflow to run verification checks on pull requests 
 
 - **Reference**: [CI Workflow](workflows/ci.md)
 
-## Workflow Lockfiles
+## Workflow Lockfiles (Planned Migration)
 
-Pin GitHub Actions dependencies across workflow files using `.github/workflows/actions.lock` to ensure reproducible and secure action versions.
+> **Note**: `actions-lock` does not currently support Dependency Cooldown (minimum release age). Do not generate `.github/workflows/actions.lock` yet; migrate to `actions-lock` in the future once Dependency Cooldown is supported.
 
-Generate `.github/workflows/actions.lock` after creating workflow files, or update it when modifying workflow files if the referenced actions or their versions change:
+Until `actions-lock` supports Dependency Cooldown, manage GitHub Actions version updates and the 3-day release age cooldown using [Renovate](../renovate.md).
+
+Once `actions-lock` supports Dependency Cooldown, `.github/workflows/actions.lock` is planned to pin GitHub Actions dependencies across workflow files via:
 
 ```bash
 gh actions-lock
@@ -44,4 +45,5 @@ gh actions-lock
 ## References
 
 - [CI Workflow](workflows/ci.md)
+- [Renovate](../renovate.md)
 - [Tasks](../../tasks/index.md)
