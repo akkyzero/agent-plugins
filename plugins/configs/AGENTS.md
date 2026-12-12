@@ -12,7 +12,7 @@ The `configs` plugin provides configuration standards and a consolidated skill (
       - `SKILL.md`: Entry point defining core configuration principles, tech stack selection, and execution order.
       - `reference/`: Modular reference guides organized by domain and language:
         - `agents/`: AI agent instruction guides (`agents-md/index.md`, `agents-md/root.md`, `agents-md/nested.md`).
-        - `ci-cd/`: CI/CD configuration guides (`github-actions/index.md`, `github-actions/workflows/ci.md`).
+        - `ci-cd/`: CI/CD configuration guides (`github-actions/index.md`, `github-actions/workflows/ci.md`, `renovate.md`).
         - `editor/`: Editor configuration guides (`editorconfig.md`, `vscode/index.md`, `vscode/`, `zed.md`).
         - `git/`: Git configuration guides (`gitattributes.md`, `gitignore.md`, `lefthook.md`).
         - `rust/`: Rust language guide (`index.md`) and tooling references (`cargo.md`).

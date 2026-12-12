@@ -75,4 +75,5 @@ Populate the verification `steps` under `jobs.check` according to the project's 
 ## References
 
 - [GitHub Actions](../index.md)
+- [Renovate](../../renovate.md)
 - [Tasks](../../../tasks/index.md)

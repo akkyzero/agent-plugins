@@ -208,6 +208,7 @@ After applying baseline configurations, apply language-specific configurations m
 After configuring individual tools, configure CI/CD workflows and populate the concrete commands and jobs for Git hooks and CI/CD pipelines from the dedicated task definitions:
 
 - **[GitHub Actions](reference/ci-cd/github-actions/index.md)**: Configures CI/CD workflow files in `.github/workflows/*.yml`.
+- **[Renovate](reference/ci-cd/renovate.md)**: Configures automated dependency updates in `.renovaterc.jsonc`.
 - **[Tasks](reference/tasks/index.md)**: Defines concrete tasks independently of tool configuration references across [Rust Tasks](reference/tasks/rust.md), [Swift Tasks](reference/tasks/swift.md), and [TypeScript Tasks](reference/tasks/typescript.md).
 
 ## References
@@ -215,6 +216,7 @@ After configuring individual tools, configure CI/CD workflows and populate the c
 Detailed guidelines and tool specifications for language-specific configurations and task definitions are documented in their respective reference files:
 
 - [GitHub Actions](reference/ci-cd/github-actions/index.md)
+- [Renovate](reference/ci-cd/renovate.md)
 - [Rust](reference/rust/index.md)
 - [Tasks](reference/tasks/index.md)
 - [TypeScript](reference/typescript/index.md)
