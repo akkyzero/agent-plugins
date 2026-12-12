@@ -86,7 +86,7 @@ When adding, updating, or reviewing files under `plugins/configs/`:
    - **JSON Schema**: Schema declared (`"$schema"`, `#:schema`, `# $schema:`), using `www.schemastore.org` without `.json` when using SchemaStore?
    - **Paths**: Relative paths explicitly prefixed with `./`?
    - **Shell Commands**: Short subcommands (`bun i`), grouped flags (`-dE`), bound options (`-f=...`), local package runners (`bun run -b`, `uv run`), and registry install commands in tool references?
-   - **Dependencies**: 3-day dependency cooldown configured where supported (e.g., `minimumReleaseAge = 259200`)?
+   - **Dependencies**: Version ranges (`~`, `^`) for library dependencies and exact versions for application/development dependencies, with 3-day dependency cooldown configured where supported (e.g., `minimumReleaseAge = 259200`)?
    - **Task Separation**: Concrete tasks excluded from individual tool references and centralized in `reference/tasks/`?
    - **Language**: All documentation, comments, and configuration content in English?
 3. **Skill & Documentation Registration**:

@@ -83,8 +83,9 @@ When writing commands for Git hooks, CI/CD workflows, or command examples:
 
 ### Dependencies
 
-When configuring package managers, dependency automation tools, or dependency-related settings:
+When configuring package manifests, package managers, dependency automation tools, or dependency-related settings:
 
+- **Version Pinning**: Use version ranges (such as `~` or `^`) for library dependencies, and pin exact versions without range operators for application dependencies and development dependencies (such as `devDependencies` and tooling).
 - **Dependency Cooldown**: Configure a dependency cooldown (minimum release age) of 3 days in principle whenever supported by the tool (e.g., `minimumReleaseAge = 259200` in `bunfig.toml`, `minimumReleaseAge` in `.renovaterc.jsonc`) to mitigate supply chain risks from recently published releases. This applies to dependencies distributed through package registries (such as npm, PyPI, or crates.io) and GitHub Actions; tool and runtime versions from clearly identified, trusted publishers (such as language toolchains and official vendor-released tools) are excluded.
 
 ## Tech Stack Selection and Verification
