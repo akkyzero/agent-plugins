@@ -11,4 +11,4 @@ Rules under this plugin do not use a prefix in `.oxlintrc.jsonc` (e.g., `arrow-b
 ## Rules
 
 - **`arrow-body-style`**: `"deny"`
-- **`curly`**: `["deny", "multi", "consistent"]`
+- **`curly`**: `"deny"`
