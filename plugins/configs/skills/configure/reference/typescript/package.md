@@ -88,3 +88,37 @@ Configure internal path aliases using Node.js-standard subpath imports (`"import
 - **Explicit relative target paths**: Prefix all target paths with `./` (e.g., `./src/lib/*`).
 
 > **Warning**: Do **not** use `#/...` (e.g., `"#/*": "./src/*"`) as a subpath import pattern. Bun currently has a bug where `#/...` subpath imports cannot be resolved ([oven-sh/bun#28995](https://github.com/oven-sh/bun/issues/28995)).
+
+## 3. Lifecycle Scripts (`scripts`)
+
+Configure `"scripts.postinstall"` in `package.json` when project tools or frameworks require automated setup after installing dependencies (omit `"scripts"` if no lifecycle scripts are needed):
+
+- **Lefthook**: Run `lefthook install` when [Lefthook](../git/lefthook.md) is configured so Git hooks are installed automatically on `bun i`.
+- **WXT**: Run `wxt prepare` when [WXT](tsconfig/wxt.md) is used so generated TypeScript configs and ambient types (`./.wxt/tsconfig`, `./.wxt/wxt.d.ts`) are prepared automatically.
+- **Multiple commands**: Chain multiple setup commands sequentially with `&&` when more than one applies:
+  ```jsonc
+  {
+    "scripts": {
+      "postinstall": "lefthook install && wxt prepare",
+    },
+  }
+  ```
+
+### Single-Tool Examples
+
+- **Lefthook only**:
+  ```jsonc
+  {
+    "scripts": {
+      "postinstall": "lefthook install",
+    },
+  }
+  ```
+- **WXT only**:
+  ```jsonc
+  {
+    "scripts": {
+      "postinstall": "wxt prepare",
+    },
+  }
+  ```

@@ -66,7 +66,7 @@ Developers can define machine-specific or temporary hook overrides in `.config/l
 
 Install Lefthook as a development dependency and install the Git hooks using the project's local package runner:
 
-- **TypeScript (`Bun` / npm)**:
+- **TypeScript (`Bun` / npm)**: Configure `"postinstall": "lefthook install"` under `"scripts"` in `package.json` (see [package.json](../typescript/package.md)) so hooks install automatically on `bun i`, and install Lefthook as a development dependency:
   ```bash
   bun a -dE lefthook
   bun run -b lefthook install
@@ -79,6 +79,7 @@ Install Lefthook as a development dependency and install the Git hooks using the
 
 ## References
 
+- [package.json](../typescript/package.md)
 - [Tasks](../tasks/index.md)
 - [Rust Tasks](../tasks/rust.md)
 - [Swift Tasks](../tasks/swift.md)

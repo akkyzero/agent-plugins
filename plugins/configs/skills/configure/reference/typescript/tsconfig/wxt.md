@@ -19,6 +19,18 @@ Install the required base configurations as development dependencies:
 bun a -dE @tsconfig/recommended @tsconfig/strictest
 ```
 
+## Generated Files Preparation
+
+WXT generates `./.wxt/tsconfig` and `./.wxt/wxt.d.ts` via `wxt prepare`. Configure `"postinstall": "wxt prepare"` under `"scripts"` in `package.json` (chaining with other `postinstall` commands such as `lefthook install` if applicable; see [package.json](../package.md)) so these generated files stay available after dependency installation:
+
+```jsonc
+{
+  "scripts": {
+    "postinstall": "wxt prepare",
+  },
+}
+```
+
 ## Solution `tsconfig.json`
 
 The root `tsconfig.json` coordinates the WXT extension application and project configuration files:
