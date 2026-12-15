@@ -6,7 +6,7 @@ This reference provides guidelines and configuration structure for Lefthook usin
 
 Apply this reference whenever:
 
-- Introducing Lefthook to a Python or TypeScript project.
+- Introducing Lefthook to a project (e.g., Python, Rust, Swift, or TypeScript).
 - Reviewing, creating, or modifying `.config/lefthook.yml`.
 - Configuring the structure and installation of Lefthook Git hooks.
 
@@ -16,13 +16,13 @@ Apply this reference whenever:
 
 ## Guidelines
 
-- **JSON Schema**: Include the local schema declaration (`# $schema: ./../node_modules/lefthook/schema.json`) at the very beginning of `.config/lefthook.yml` for editor autocompletion and validation in JavaScript/TypeScript projects.
+- **JSON Schema**: Include the local schema declaration (`# $schema: ./../node_modules/lefthook/schema.json`) at the very beginning of `.config/lefthook.yml` in TypeScript projects, or the official remote schema (`# $schema: https://raw.githubusercontent.com/evilmartians/lefthook/master/schema.json`) in projects without `node_modules` (such as Python, Rust, or Swift).
 - **File location and naming**: Place the configuration at `.config/lefthook.yml` using the concise `.yml` extension.
 - **Local overrides**: Keep personal hook overrides in `.config/lefthook-local.yml` and `.lefthook-local/`, ensuring both are ignored in `.gitignore` (see [Git Ignore](gitignore.md)).
 - **Parallel execution**: Enable `parallel: true` in `pre-commit` (and inside `group` blocks where child jobs can run concurrently) so independent jobs run concurrently.
 - **Job grouping**: Use `group` with nested `jobs` to group subtasks of a single tool (e.g., `Tombi` -> `Formatter`, `Linter`) or Lefthook-only tool groups (e.g., `Oxc` -> `Oxlint`, `Oxfmt`). Do not include the group name inside nested job `name` values because Lefthook displays them together as `<Group> / <Job>`.
 - **Separate task definitions**: Do not hardcode project-specific task lists in this reference. Read [Tasks](../tasks/index.md) and the stack-specific catalog ([Rust Tasks](../tasks/rust.md), [Swift Tasks](../tasks/swift.md), or [TypeScript Tasks](../tasks/typescript.md)) to select the concrete `pre-commit` and `commit-msg` jobs matching the project's verified tech stack, preserving each task's exact command (including runner prefixes such as `bun run -b`), canonical job `name`, and unified execution order.
-- **Development dependencies**: Install `lefthook` as a development dependency from npm in TypeScript projects or from PyPI in Python projects, and run hook installation through the ecosystem's local package runner.
+- **Development dependencies**: Install `lefthook` as a development dependency from npm in TypeScript projects or from PyPI in Python projects and run hook installation through the ecosystem's local package runner. In ecosystems without a project-local CLI package runner (such as Rust and Swift), install `lefthook` as a standalone CLI and run `lefthook install` directly.
 
 ## 1. Configuration Structure
 
@@ -76,6 +76,7 @@ Install Lefthook as a development dependency and install the Git hooks using the
   uv add --dev lefthook
   uv run lefthook install
   ```
+- **Rust / Swift (Standalone CLI)**: Install `lefthook` as a standalone CLI (e.g., via system package manager) and run `lefthook install` directly, as these languages do not use a project-local CLI package runner.
 
 ## References
 

@@ -14,10 +14,10 @@ In SvelteKit applications, TypeScript configurations are structured around Svelt
 
 ## Dependency Installation
 
-Install the required Svelte TypeScript plugin as development dependencies:
+Install the required `@tsconfig/*` base configurations and Svelte TypeScript plugin as development dependencies:
 
 ```bash
-bun a -dE typescript-svelte-plugin
+bun a -dE @tsconfig/recommended @tsconfig/strictest typescript-svelte-plugin
 ```
 
 > **Note**: The Svelte TypeScript plugin (`typescript-svelte-plugin`) may potentially transition to TypeScript's Content Mappers in the future.

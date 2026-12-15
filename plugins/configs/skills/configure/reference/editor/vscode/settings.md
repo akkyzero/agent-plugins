@@ -46,7 +46,7 @@ Associate JSON files allowing comments with the `jsonc` language mode:
 Exclude Git-tracked, automatically generated files from workspace search to eliminate search noise:
 
 - **`"**/*.lock": true`**
-  - **When to specify**: Projects that track generated lockfiles (e.g., `bun.lock`, `package-lock.json`, `pnpm-lock.yaml`, `Cargo.lock`, `uv.lock`).
+  - **When to specify**: Projects that track generated lockfiles (e.g., `bun.lock`, `Cargo.lock`, `uv.lock`).
   - **When to omit**: Projects without tracked lockfiles.
 - **`"**/Package.resolved": true`**
   - **When to specify**: Swift / Xcode projects tracking Swift Package Manager resolution files.
@@ -131,7 +131,7 @@ Disable duplicate YAML schema detection on GitHub Actions workflow files so it d
 - **When to omit**: Projects without GitHub Actions workflows.
 
 ```jsonc
-"yaml.disableSchemaDetection": ".github/workflows/*.yml"
+"yaml.disableSchemaDetection": [".github/workflows/*.yml"]
 ```
 
 ## 3. Language-Specific Settings (`"[<language>]"`)
@@ -140,7 +140,7 @@ Configure formatting and save actions per language to prevent unintended effects
 
 Select only the active languages from the supported list:
 
-`astro` / `css` / `github-actions-workflow` / `graphql` / `html` / `json` / `jsonc` / `markdown` / `python` / `rust` / `svelte` / `toml` / `typescript`
+`astro` / `css` / `github-actions-workflow` / `graphql` / `html` / `json` / `jsonc` / `markdown` / `python` / `rust` / `svelte` / `toml` / `typescript` / `yaml`
 
 Common scoped settings include:
 
@@ -149,7 +149,7 @@ Common scoped settings include:
 
 ### Oxc (Oxlint & Oxfmt)
 
-Used for formatting across: `astro`, `css`, `github-actions-workflow`, `graphql`, `html`, `json`, `jsonc`, `markdown`, `svelte`, `typescript`.
+Used for formatting across: `astro`, `css`, `github-actions-workflow`, `graphql`, `html`, `json`, `jsonc`, `markdown`, `svelte`, `typescript`, `yaml`.
 
 Separate configuration blocks based on whether the file type is supported by Oxlint:
 
@@ -168,11 +168,11 @@ Separate configuration blocks based on whether the file type is supported by Oxl
   }
   ```
 
-- **Formatting-only languages (`astro`, `css`, `github-actions-workflow`, `graphql`, `html`, `json`, `jsonc`, `markdown`)**: Configure formatting without `"source.fixAll.oxc"`:
+- **Formatting-only languages (`astro`, `css`, `github-actions-workflow`, `graphql`, `html`, `json`, `jsonc`, `markdown`, `yaml`)**: Configure formatting without `"source.fixAll.oxc"`:
   - `editor.defaultFormatter`: `"oxc.oxc-vscode"`
 
   ```jsonc
-  "[astro][css][github-actions-workflow][graphql][html][json][jsonc][markdown]": {
+  "[astro][css][github-actions-workflow][graphql][html][json][jsonc][markdown][yaml]": {
     "editor.defaultFormatter": "oxc.oxc-vscode",
     "editor.formatOnPaste": true,
     "editor.formatOnSave": true,

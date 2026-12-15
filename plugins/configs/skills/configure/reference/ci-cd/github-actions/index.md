@@ -19,7 +19,8 @@ Apply this reference whenever:
 - **JSON Schema**: Include the SchemaStore schema declaration (`# $schema: https://www.schemastore.org/github-workflow`) at the very beginning of every workflow file.
 - **File naming**: Use the concise `.yml` extension (e.g., `.github/workflows/ci.yml`).
 - **Permissions**: Explicitly declare `permissions` in every workflow in principle following the principle of least privilege (e.g., `contents: read` for read-only CI checks).
-- **Checkout step**: Name the repository checkout step `Checkout ${{ github.repository }}` using `actions/checkout@...`.
+- **Runner (`runs-on`)**: Default to a version-pinned Ubuntu runner (e.g., `ubuntu-26.04`), using other OS runners (e.g., `macos-26`) only when required. Always pin an explicit OS version instead of `*-latest` so updates are managed automatically by Renovate.
+- **Checkout step & action references**: Name the repository checkout step `Checkout ${{ github.repository }}` using a version tag (`actions/checkout@v...`), and rely on Renovate's automated PRs (`config:best-practices`) for commit SHA digest pinning.
 - **Separate task definitions**: Do not hardcode project-specific check, lint, test, or build commands in workflow references. Populate verification steps from [Tasks](../../tasks/index.md), preserving canonical step `name` values and unified execution order.
 
 ## Workflows

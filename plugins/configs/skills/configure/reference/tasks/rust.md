@@ -137,4 +137,4 @@ Validates commit messages against Conventional Commits and repository rules (whe
   ```bash
   committed --commit-file=$1
   ```
-- **Targets**: Git Hook (`commit-msg`), GitHub Actions (pull request commit validation)
+- **Targets**: Git Hook (`commit-msg`)

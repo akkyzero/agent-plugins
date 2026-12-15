@@ -10,28 +10,22 @@ Apply this reference whenever configuring Git hooks (`.config/lefthook.yml`), CI
 
 Verifies or applies formatting and lint rules defined in `.swift-format`.
 
-- **GitHub Actions**: Split into separate steps named `swift-format (format)` and `swift-format (lint)`.
-- **Git Hook (`Lefthook`)**: Group under `name: swift-format` with `group` child jobs `format` and `lint`.
+- **GitHub Actions / Git Hook (`Lefthook`)**: Run `lint` only as a single task named `swift-format`. Omit `format` from Git hooks and CI because `swift format` has no check mode—running without `-i` writes formatted output to standard output and exits with status `0` even when files are unformatted.
 - **`AGENTS.md`**: Run both commands sequentially on two lines (`format` followed by `lint`).
 
 ### format
 
 - **Command**:
   ```bash
-  swift format -rp .
+  swift format -irp .
   ```
-- **Targets**: Git Hook (`pre-commit`), GitHub Actions, `AGENTS.md`
-- **Overrides**:
-  - **`AGENTS.md`**:
-    ```bash
-    swift format -irp .
-    ```
+- **Targets**: `AGENTS.md` (omitted from Git hooks and GitHub Actions because `swift format` lacks a check mode and exits `0` without `-i` even when formatting changes are needed)
 
 ### lint
 
 - **Command**:
   ```bash
-  swift lint -rps .
+  swift format lint -rps .
   ```
 - **Targets**: Git Hook (`pre-commit`), GitHub Actions, `AGENTS.md`
 

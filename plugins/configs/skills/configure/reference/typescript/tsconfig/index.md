@@ -1,4 +1,4 @@
-# TypeScript
+# TSConfig
 
 This reference provides guidelines and configuration patterns for TypeScript compiler options and Project References across runtimes, frameworks, and tooling.
 

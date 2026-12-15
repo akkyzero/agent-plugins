@@ -84,14 +84,6 @@ Use `.cargo/config.toml` to configure the dependency cooldown under `[registry]`
 global-min-publish-age = "3 days"
 ```
 
-## 3. CLI Invocations
-
-Follow concise Cargo CLI conventions in Git hooks, CI/CD workflows, and documentation:
-
-- **Use short subcommand aliases**: Prefer `cargo b` (`build`), `cargo c` (`check`), `cargo r` (`run`), and `cargo t` (`test`).
-- **Group short flags**: Combine single-character flags where supported (e.g., `cargo b -r` for release builds, `cargo t -q` for quiet output).
-- **Bind option values with `=`**: Connect options to their values with `=` (e.g., `cargo b --package=my-crate`, `cargo c --features=serde`).
-
 ## Configuration Examples
 
 ### Single-Package `Cargo.toml`
@@ -155,3 +147,8 @@ all = { level = "warn", priority = -1 }
 [registry]
 global-min-publish-age = "3 days"
 ```
+
+## References
+
+- [Tasks](../tasks/index.md)
+- [Rust Tasks](../tasks/rust.md)

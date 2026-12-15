@@ -19,7 +19,7 @@ Apply this reference whenever:
 - **Standard JSON**: Write `.swift-format` as standard JSON without comments or trailing commas, as `swift-format` parses the configuration using strict JSON decoding.
 - **Minimal overrides**: Include `"version": 1` and specify only the options and rules that differ from `swift-format` defaults.
 - **Strict safety and documentation**: Enable rules that prevent unsafe force unwrapping or force `try`, enforce early exits, and require documentation comments on public declarations.
-- **Toolchain integration**: `swift-format` is bundled with the Swift toolchain rather than an external package registry, so no separate package installation is required and tasks invoke `swift format` / `swift lint` directly.
+- **Toolchain integration**: `swift-format` is bundled with the Swift toolchain rather than an external package registry, so no separate package installation is required and tasks invoke `swift format` / `swift format lint` directly.
 
 ## Configuration Structure
 
@@ -54,3 +54,8 @@ Every project using `swift-format` should define a standard `.swift-format` in t
   }
 }
 ```
+
+## References
+
+- [Tasks](../tasks/index.md)
+- [Swift Tasks](../tasks/swift.md)

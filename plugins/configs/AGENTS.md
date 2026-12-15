@@ -7,6 +7,7 @@ The `configs` plugin provides configuration standards and a consolidated skill (
 - `plugins/configs/`: Root directory for the `configs` plugin.
   - `.antigravity-plugin/plugin.json`: Antigravity plugin manifest file.
   - `.claude-plugin/plugin.json`: Claude Code plugin manifest file.
+  - `assets/`: Static assets such as the plugin icon (`icon.svg`).
   - `skills/`: Directory containing reusable configuration skills.
     - `configure/`: Consolidated configuration skill defining global configuration principles, execution order, and tool-specific references (`disable-model-invocation: true`).
       - `SKILL.md`: Entry point defining core configuration principles, tech stack selection, and execution order.
@@ -81,7 +82,7 @@ When adding, updating, or reviewing files under `plugins/configs/`:
 2. **Configuration Principles Compliance**:
    - **Conciseness**: Unnecessary options or boilerplate omitted?
    - **Strict Ordering**: Keys, properties, dependencies, and file lists strictly ordered?
-   - **File Naming**: Explicit extensions, concise extensions (`.yml`), dotfiles, local overrides (`*.dist.yml`)?
+   - **File Naming**: Explicit extensions, concise extensions (`.yml`), dotfiles, local overrides (`*-local.yml`)?
    - **File Formats**: TOML for general configs, YAML for sequential workflows/CI, JSONC for JSON files?
    - **JSON Schema**: Schema declared (`"$schema"`, `#:schema`, `# $schema:`), using `www.schemastore.org` without `.json` when using SchemaStore?
    - **Paths**: Relative paths explicitly prefixed with `./`?

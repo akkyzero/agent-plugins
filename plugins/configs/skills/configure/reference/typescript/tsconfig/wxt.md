@@ -23,11 +23,11 @@ bun a -dE @tsconfig/recommended @tsconfig/strictest
 
 WXT generates `./.wxt/tsconfig` and `./.wxt/wxt.d.ts` via `wxt prepare`. Configure `"postinstall": "wxt prepare"` under `"scripts"` in `package.json` (chaining with other `postinstall` commands such as `lefthook install` if applicable; see [package.json](../package.md)) so these generated files stay available after dependency installation:
 
-```jsonc
+```json
 {
   "scripts": {
-    "postinstall": "wxt prepare",
-  },
+    "postinstall": "wxt prepare"
+  }
 }
 ```
 

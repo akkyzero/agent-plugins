@@ -30,7 +30,7 @@ Apply this reference whenever:
 - **`llvm-vs-code-extensions.vscode-clangd`** (C / C++): Projects using Clangd
 - **`ms-python.python`** (Python): Python projects (core support)
 - **`oven.bun-vscode`** (TypeScript): Projects using Bun
-- **`oxc.oxc-vscode`** (TypeScript): Projects using Oxc (oxlint)
+- **`oxc.oxc-vscode`** (TypeScript): Projects using Oxc (Oxlint / Oxfmt)
 - **`redhat.vscode-yaml`** (File Formats): Projects using YAML configuration files
 - **`rust-lang.rust-analyzer`** (Rust): Rust projects
 - **`svelte.svelte-vscode`** (TypeScript / Web): Projects using Svelte / SvelteKit

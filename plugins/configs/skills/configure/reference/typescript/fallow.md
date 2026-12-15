@@ -19,9 +19,10 @@ Apply this reference whenever:
 - **JSON Schema**: Include the local schema declaration (`#:schema ./node_modules/fallow/schema.json`) at the very beginning of `.fallow.toml` for editor autocompletion and schema validation.
 - **File format and naming**: Use `.fallow.toml` (TOML format with dotfile naming).
 - **Strict ordering**: Order top-level keys and tables consistently (`typeAware.enabled` followed by `[rules]`).
-- **Type-aware analysis**: Enable `typeAware.enabled = true` for TypeScript projects to activate semantic, type-aware analysis, and execute Fallow with `FALLOW_TYPE_AWARE_BACKEND=tsrs` to use the experimental `tsrs` backend.
+- **Type-aware analysis**: Enable `typeAware.enabled = true` for TypeScript projects to activate semantic, type-aware analysis using the experimental `tsrs` backend.
 - **Rule configuration**: Set `unused-dev-dependencies = "off"` under `[rules]` to prevent false positives on development dependencies used implicitly in configuration files, build scripts, or CLI tooling.
 - **Development dependencies**: Install `fallow` (and `tsrs` when type-aware analysis with the `tsrs` backend is enabled) as development dependencies.
+- **Separate task definitions**: Do not hardcode concrete execution commands in this reference. Configure CI and `AGENTS.md` commands according to [TypeScript Tasks](../tasks/typescript.md).
 
 ## 1. Configuration Structure
 
@@ -46,7 +47,7 @@ unused-dev-dependencies = "off"
 
 - **`unused-dev-dependencies`**: Set to `"off"` to disable reporting of unused `devDependencies`, as development tools, type packages, and build plugins are frequently referenced outside direct source imports.
 
-## 3. Dependency Installation and Execution
+## 3. Dependency Installation
 
 Install Fallow and the `tsrs` backend from npm as development dependencies:
 
@@ -54,12 +55,7 @@ Install Fallow and the `tsrs` backend from npm as development dependencies:
 bun a -dE fallow tsrs
 ```
 
-When running Fallow with type-aware analysis enabled, set `FALLOW_TYPE_AWARE_BACKEND=tsrs` and invoke it via `bun run -b` to use the experimental `tsrs` backend:
-
-```bash
-FALLOW_TYPE_AWARE_BACKEND=tsrs bun run -b fallow dead-code
-```
-
 ## References
 
+- [Tasks](../tasks/index.md)
 - [TypeScript Tasks](../tasks/typescript.md)

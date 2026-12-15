@@ -153,7 +153,7 @@ Select and configure only the tools matching the verified stack:
 ### 5. Git Hooks
 
 - **Lefthook**
-  - **When to Use**: Python and TypeScript projects.
+  - **When to Use**: All projects.
   - **Configuration Files**: `.config/lefthook.yml`
 
 ### 6. Commit Message Linting

@@ -47,7 +47,10 @@ Group file patterns by their required indent size, and order the sections in asc
 
 Common 2-space indented file types:
 
+- `*.astro`
 - `*.css`
+- `*.gql`
+- `*.graphql`
 - `*.html`
 - `*.json{,c}`
 - `*.md`

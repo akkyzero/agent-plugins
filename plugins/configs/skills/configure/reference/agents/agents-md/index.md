@@ -27,3 +27,7 @@ Depending on the file location, structure `AGENTS.md` in accordance with the ded
 
 - **[Root `AGENTS.md`](root.md)**: Establishes repository-wide standards and coordinates agent activities across the entire workspace (`# Agent Guidelines`).
 - **[Nested `AGENTS.md`](nested.md)**: Provides subtree-scoped rules, architecture, and constraints for a specific directory, package, or plugin (`# <Scope> Guidelines`).
+
+## References
+
+- [Tasks](../../tasks/index.md)

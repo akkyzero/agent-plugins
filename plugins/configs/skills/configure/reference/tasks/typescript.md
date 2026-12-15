@@ -43,7 +43,7 @@ Verifies that repository files adhere to the formatting rules defined in `.edito
 - **Overrides**:
   - **GitHub Actions**:
     ```bash
-    bun run -b ec -format=github-actions
+    bun run -b ec -f=github-actions
     ```
 
 ## 4. Tombi
@@ -161,6 +161,6 @@ Validates commit messages against Conventional Commits rules configured in `.com
 
 - **Command**:
   ```bash
-  bun run -b commitlint --edit $1
+  bun run -b commitlint -e=$1
   ```
-- **Targets**: Git Hook (`commit-msg`), GitHub Actions (pull request commit validation)
+- **Targets**: Git Hook (`commit-msg`)

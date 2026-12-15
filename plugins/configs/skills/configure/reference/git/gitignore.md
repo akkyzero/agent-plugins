@@ -49,6 +49,13 @@ Group patterns by programming language. Within each language, list runtimes and 
 __pycache__/
 ```
 
+### Rust
+
+```gitignore
+# Rust
+target/
+```
+
 ### Swift
 
 Include only when developing a Swift package:

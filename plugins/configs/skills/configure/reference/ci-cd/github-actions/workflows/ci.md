@@ -17,6 +17,8 @@ Apply this reference whenever:
 
 - **JSON Schema**: Start `.github/workflows/ci.yml` with `# $schema: https://www.schemastore.org/github-workflow`.
 - **Permissions**: Declare read-only permissions (`contents: read`) at the workflow level between `on` and `concurrency`.
+- **Runner (`runs-on`)**: Default to a version-pinned Ubuntu runner (e.g., `ubuntu-26.04`), switching to another OS runner (e.g., `macos-26` for Apple / Swift projects) only when required. Always specify an explicit OS version rather than `*-latest` so runner versions stay deterministic and are updated automatically by Renovate.
+- **Action references**: Reference actions by version tag (e.g., `actions/checkout@v...`) when authoring workflows, and rely on Renovate's automated PRs (`config:best-practices`) to pin actions to commit SHAs.
 - **Triggers and concurrency**:
   - **Standard configuration**: Trigger on `pull_request` and `push` to `branches: [main]`, canceling in-progress runs only on pull requests (`cancel-in-progress: ${{ github.event_name == 'pull_request' }}`).
   - **With Renovate `:automergeBranch`**: Include `renovate/**` in `push.branches` (`[main, renovate/**]`) and set `cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}` so superseded runs on `renovate/**` and PR branches are canceled while `main` runs always complete.
@@ -46,7 +48,7 @@ concurrency:
 jobs:
   check:
     name: Check
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     steps:
       - name: Checkout ${{ github.repository }}
         uses: actions/checkout@v...

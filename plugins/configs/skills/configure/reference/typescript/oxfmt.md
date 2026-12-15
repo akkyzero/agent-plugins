@@ -100,3 +100,8 @@ Install Oxfmt from npm as a development dependency:
 ```bash
 bun a -dE oxfmt
 ```
+
+## References
+
+- [Tasks](../tasks/index.md)
+- [TypeScript Tasks](../tasks/typescript.md)
