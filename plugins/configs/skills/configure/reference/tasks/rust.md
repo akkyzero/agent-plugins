@@ -6,7 +6,22 @@ This reference defines tasks for Rust projects in unified execution order, along
 
 Apply this reference whenever configuring Git hooks (`.config/lefthook.yml`), CI/CD workflows (`.github/workflows/*.yml`), or `AGENTS.md` for a Rust project. Include only tasks corresponding to tools actively configured in the project, preserving the order below. Because Rust and Cargo do not have a project-local CLI package execution concept, standalone CLI tools (`tombi`, `typos`, `committed`) are invoked directly.
 
-## 1. rustfmt
+## 1. typos
+
+Checks source code, comments, and documentation for spelling errors (when `.typos.toml` is configured).
+
+- **Command**:
+  ```bash
+  typos
+  ```
+- **Targets**: Git Hook (`pre-commit`), GitHub Actions, `AGENTS.md`
+- **Overrides**:
+  - **`AGENTS.md`**:
+    ```bash
+    typos -w
+    ```
+
+## 2. rustfmt
 
 Verifies or applies consistent Rust code formatting.
 
@@ -21,7 +36,32 @@ Verifies or applies consistent Rust code formatting.
     cargo fmt
     ```
 
-## 2. Tombi
+## 3. Clippy
+
+Runs Clippy static analysis and lint rules configured in `Cargo.toml`.
+
+- **Command**:
+  ```bash
+  cargo clippy --all-targets -- -D warnings
+  ```
+- **Targets**: Git Hook (`pre-commit`, when fast incremental checks are desired), GitHub Actions, `AGENTS.md`
+- **Overrides**:
+  - **GitHub Actions**:
+    ```bash
+    cargo clippy --locked --all-targets -- -D warnings
+    ```
+
+## 4. cargo check
+
+Verifies compilation without producing binary artifacts.
+
+- **Command**:
+  ```bash
+  cargo c
+  ```
+- **Targets**: `AGENTS.md` (for fast compilation checks during iteration; omitted in Git hooks and CI where `Clippy`, `cargo test`, and `cargo build` already cover compilation)
+
+## 5. Tombi
 
 Formats and validates TOML files against schemas and rules configured in `.config/tombi.toml`.
 
@@ -58,46 +98,6 @@ Formats and validates TOML files against schemas and rules configured in `.confi
     ```bash
     tombi lint --diagnostics-format=github --error-on-warnings
     ```
-
-## 3. typos
-
-Checks source code, comments, and documentation for spelling errors (when `.typos.toml` is configured).
-
-- **Command**:
-  ```bash
-  typos
-  ```
-- **Targets**: Git Hook (`pre-commit`), GitHub Actions, `AGENTS.md`
-- **Overrides**:
-  - **`AGENTS.md`**:
-    ```bash
-    typos -w
-    ```
-
-## 4. Clippy
-
-Runs Clippy static analysis and lint rules configured in `Cargo.toml`.
-
-- **Command**:
-  ```bash
-  cargo clippy --all-targets -- -D warnings
-  ```
-- **Targets**: Git Hook (`pre-commit`, when fast incremental checks are desired), GitHub Actions, `AGENTS.md`
-- **Overrides**:
-  - **GitHub Actions**:
-    ```bash
-    cargo clippy --locked --all-targets -- -D warnings
-    ```
-
-## 5. cargo check
-
-Verifies compilation without producing binary artifacts.
-
-- **Command**:
-  ```bash
-  cargo c
-  ```
-- **Targets**: `AGENTS.md` (for fast compilation checks during iteration; omitted in Git hooks and CI where `Clippy`, `cargo test`, and `cargo build` already cover compilation)
 
 ## 6. cargo test
 

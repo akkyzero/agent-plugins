@@ -81,7 +81,7 @@ Apply TypeScript configurations in the following sequential order after applying
 4. **[Oxfmt](oxfmt.md)**: Configures Oxfmt formatter settings and options in `.oxfmtrc.jsonc`. Refer to [Oxfmt](oxfmt.md) for detailed guidelines.
 5. **[Oxlint](oxlint/index.md)**: Configures Oxlint linter settings, plugins, rules, and options in `.oxlintrc.jsonc`. Refer to [Oxlint](oxlint/index.md) for detailed guidelines.
 6. **[Fallow](fallow.md)**: Configures Fallow dead-code and type-aware analysis settings in `.fallow.toml`. Refer to [Fallow](fallow.md) for detailed guidelines.
-7. **[Tombi](../toml/tombi.md)**: Installs `@tombi-toml/cli` from npm as a development dependency and ensures `.config/tombi.toml` is configured when TOML files are present. Refer to [Tombi](../toml/tombi.md) for detailed guidelines.
+7. **[Tombi](../toml/tombi.md)**: Installs `@tombi-toml/cli` from npm as a development dependency when TOML files are present (relying on `.config/tombi.toml` configured during baseline setup). Refer to [Tombi](../toml/tombi.md) for detailed guidelines.
 8. **[Lefthook](../git/lefthook.md)**: Configures Git hooks in `.config/lefthook.yml`. Refer to [Lefthook](../git/lefthook.md) for detailed guidelines.
 9. **[commitlint](commitlint.md)**: Configures commitlint commit message linting in `.commitlintrc.json`. Refer to [commitlint](commitlint.md) for detailed guidelines.
 

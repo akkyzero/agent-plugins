@@ -46,45 +46,7 @@ Verifies that repository files adhere to the formatting rules defined in `.edito
     bun run -b ec -f=github-actions
     ```
 
-## 4. Tombi
-
-Formats and validates TOML files against schemas and rules configured in `.config/tombi.toml` (installed from npm as `@tombi-toml/cli`).
-
-- **GitHub Actions**: Split into separate steps named `Tombi (Formatter)` and `Tombi (Linter)`.
-- **Git Hook (`Lefthook`)**: Group under `name: Tombi` with `group` child jobs `Formatter` and `Linter`.
-- **`AGENTS.md`**: Run both commands sequentially on two lines (`Formatter` followed by `Linter`).
-
-### Formatter
-
-- **Command**:
-  ```bash
-  bun run -b tombi format --check --error-on-warnings
-  ```
-- **Targets**: Git Hook (`pre-commit`), GitHub Actions, `AGENTS.md`
-- **Overrides**:
-  - **GitHub Actions**:
-    ```bash
-    bun run -b tombi format --check --diagnostics-format=github --error-on-warnings
-    ```
-  - **`AGENTS.md`**:
-    ```bash
-    bun run -b tombi format --error-on-warnings
-    ```
-
-### Linter
-
-- **Command**:
-  ```bash
-  bun run -b tombi lint --error-on-warnings
-  ```
-- **Targets**: Git Hook (`pre-commit`), GitHub Actions, `AGENTS.md`
-- **Overrides**:
-  - **GitHub Actions**:
-    ```bash
-    bun run -b tombi lint --diagnostics-format=github --error-on-warnings
-    ```
-
-## 5. Oxc
+## 4. Oxc
 
 Runs linting and formatting with Oxc tools.
 
@@ -125,7 +87,7 @@ Formats code and verifies formatting rules defined in `.oxfmtrc.jsonc`.
     bun run -b oxfmt
     ```
 
-## 6. Fallow
+## 5. Fallow
 
 Detects unused exports, dependencies, and dead code configured in `.fallow.toml` (when `Fallow` is configured).
 
@@ -134,6 +96,44 @@ Detects unused exports, dependencies, and dead code configured in `.fallow.toml`
   FALLOW_TYPE_AWARE_BACKEND=tsrs bun run -b fallow dead-code
   ```
 - **Targets**: GitHub Actions, `AGENTS.md` (after structural changes)
+
+## 6. Tombi
+
+Formats and validates TOML files against schemas and rules configured in `.config/tombi.toml` (installed from npm as `@tombi-toml/cli`).
+
+- **GitHub Actions**: Split into separate steps named `Tombi (Formatter)` and `Tombi (Linter)`.
+- **Git Hook (`Lefthook`)**: Group under `name: Tombi` with `group` child jobs `Formatter` and `Linter`.
+- **`AGENTS.md`**: Run both commands sequentially on two lines (`Formatter` followed by `Linter`).
+
+### Formatter
+
+- **Command**:
+  ```bash
+  bun run -b tombi format --check --error-on-warnings
+  ```
+- **Targets**: Git Hook (`pre-commit`), GitHub Actions, `AGENTS.md`
+- **Overrides**:
+  - **GitHub Actions**:
+    ```bash
+    bun run -b tombi format --check --diagnostics-format=github --error-on-warnings
+    ```
+  - **`AGENTS.md`**:
+    ```bash
+    bun run -b tombi format --error-on-warnings
+    ```
+
+### Linter
+
+- **Command**:
+  ```bash
+  bun run -b tombi lint --error-on-warnings
+  ```
+- **Targets**: Git Hook (`pre-commit`), GitHub Actions, `AGENTS.md`
+- **Overrides**:
+  - **GitHub Actions**:
+    ```bash
+    bun run -b tombi lint --diagnostics-format=github --error-on-warnings
+    ```
 
 ## 7. bun test / Vitest
 

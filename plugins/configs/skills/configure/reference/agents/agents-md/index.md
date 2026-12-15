@@ -20,6 +20,7 @@ Apply this reference whenever:
 - **Hierarchical Design**: Use the root `AGENTS.md` for project-wide conventions and nested `AGENTS.md` files for subtree-specific patterns. Nearest nested files take precedence within their directory.
 - **Conciseness & Actionability**: Provide clear, deterministic, and actionable instructions. Keep descriptions concise and avoid conversational filler or redundant documentation.
 - **Deterministic Workflows**: Always define clear verification and validation steps that agents can execute autonomously.
+- **Two-Stage Authoring**: During project initialization, establish the initial `AGENTS.md` skeleton during baseline setup, then update it with the finalized project structure and concrete verification commands from [Tasks](../../tasks/index.md) after language-specific and automation configurations are complete.
 
 ## Document Architecture
 

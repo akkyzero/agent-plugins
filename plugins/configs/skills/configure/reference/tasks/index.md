@@ -23,7 +23,7 @@ Apply this reference whenever:
   - **Lefthook-only groups** (such as `Oxc` containing `Oxlint` and `Oxfmt`): Group under `name: Oxc` with `group` child jobs `Oxlint` and `Oxfmt` in `.config/lefthook.yml`, while treating them as separate standalone tools (`Oxlint`, `Oxfmt`) in GitHub Actions and `AGENTS.md`.
 - **Unified execution order**: Order tasks consistently across Git hooks, CI/CD workflows, and `AGENTS.md` according to the exact sequence defined in each language task reference:
   1. **Dependencies and lockfile**: `Install dependencies`, `Check Bun lockfile`
-  2. **Formatting, linting, type checking, and static analysis**: `editorconfig-checker`, `Tombi`, `typos`, `Oxlint`, `Oxfmt`, `Fallow`, `rustfmt`, `Clippy`, `cargo check`, `swift-format`
+  2. **Formatting, linting, type checking, and static analysis**: Run cross-cutting file checks first (`editorconfig-checker`, `typos`), followed by language-specific checks (`Oxlint`, `Oxfmt`, `Fallow`, `rustfmt`, `Clippy`, `cargo check`, `swift-format`), and then config-file-only tools (`Tombi`).
   3. **Testing and build**: `bun test`, `Vitest`, `Build`, `cargo test`, `cargo build`, `swift test`, `swift build`
   4. **Commit message linting**: `commitlint`, `committed`
 - **Single command with overrides**: Each task defines one default command shared across applicable targets. Specify environment-specific variations (such as `--locked`, `-f=github`, `-f=agent`, `--diagnostics-format=github`, or mutating fix commands) only where a target differs from the default.
@@ -39,9 +39,9 @@ Apply this reference whenever:
 
 Select and read the language task catalog matching the project's stack before populating Git hooks, GitHub Actions workflows, or `AGENTS.md`:
 
-- **[Rust](rust.md)**: Rust tasks (`rustfmt`, `Tombi`, `typos`, `Clippy`, `cargo check`, `cargo test`, `cargo build`, `committed`).
+- **[Rust](rust.md)**: Rust tasks (`typos`, `rustfmt`, `Clippy`, `cargo check`, `Tombi`, `cargo test`, `cargo build`, `committed`).
 - **[Swift](swift.md)**: Swift tasks (`swift-format`, `Tombi`, `swift test`, `swift build`).
-- **[TypeScript](typescript.md)**: TypeScript and Bun tasks (`Install dependencies`, `Check Bun lockfile`, `editorconfig-checker`, `Tombi`, `Oxlint`, `Oxfmt`, `Fallow`, `bun test`, `Vitest`, `Build`, `commitlint`).
+- **[TypeScript](typescript.md)**: TypeScript and Bun tasks (`Install dependencies`, `Check Bun lockfile`, `editorconfig-checker`, `Oxlint`, `Oxfmt`, `Fallow`, `Tombi`, `bun test`, `Vitest`, `Build`, `commitlint`).
 
 ## References
 

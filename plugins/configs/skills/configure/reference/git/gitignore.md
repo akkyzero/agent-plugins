@@ -68,13 +68,10 @@ Include only when developing a Swift package:
 
 ### TypeScript
 
-#### Runtime
-
-- **Node.js**:
-  ```gitignore
-  # Node.js
-  node_modules/
-  ```
+```gitignore
+# TypeScript
+node_modules/
+```
 
 #### Frameworks
 
@@ -135,7 +132,7 @@ Example for a TypeScript project:
 dist/
 .env
 
-# Node.js
+# TypeScript
 node_modules/
 
 # Lefthook

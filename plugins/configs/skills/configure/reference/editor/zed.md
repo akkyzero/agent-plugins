@@ -29,7 +29,7 @@ Configure settings for specific Language Server Protocol (LSP) integrations:
 
 ### ty
 
-When using Astral's `ty` as a Python type checker, disable its duplicate language services so it functions purely for type checking:
+When using Astral's `ty` as a Python type checker alongside `pyright`, disable `ty`'s language services so `pyright` provides the richer general language server features while `ty` functions purely for type checking:
 
 ```jsonc
 "lsp": {
@@ -44,6 +44,28 @@ When using Astral's `ty` as a Python type checker, disable its duplicate languag
 ## 2. Language-Specific Settings (`languages`)
 
 Configure formatting and language server settings per language under the `"languages"` block. Include only the languages actively used in the project, evaluating whether each language block is required based on the criteria below.
+
+### Astro
+
+- **When to configure**: Projects using Astro where Oxc (`oxfmt`) is adopted as the formatter.
+- **When to omit**: Projects that do not use Astro, or projects not using Oxc.
+
+```jsonc
+"languages": {
+  "Astro": {
+    "format_on_save": "on",
+    "formatter": {
+      "language_server": {
+        "name": "oxfmt",
+      },
+    },
+    "language_servers": [
+      "astro-language-server",
+      "oxfmt",
+    ],
+  },
+}
+```
 
 ### CSS
 
@@ -175,7 +197,7 @@ Configure formatting and language server settings per language under the `"langu
 
 ### Python
 
-- **When to configure**: Projects containing Python code where Ruff is used for formatting / linting and ty is used for type checking.
+- **When to configure**: Projects containing Python code where Ruff is used for formatting / linting and ty is used for type checking. `pyright` is included alongside `ty` (with `ty`'s `disableLanguageServices` enabled) because `pyright` provides richer general language server features (completion, navigation, and symbol intelligence).
 - **When to omit**: Projects that do not contain Python code.
 
 ```jsonc
@@ -243,6 +265,23 @@ When using Oxc with Oxlint, execute the lint-fix code action first, followed by 
 }
 ```
 
+### Swift
+
+- **When to configure**: Projects containing Swift code where `sourcekit-lsp` is used.
+- **When to omit**: Projects that do not contain Swift code.
+
+```jsonc
+"languages": {
+  "Swift": {
+    "format_on_save": "on",
+    "formatter": "language_server",
+    "language_servers": [
+      "sourcekit-lsp",
+    ],
+  },
+}
+```
+
 ### TOML
 
 - **When to configure**: Projects using TOML configuration files (e.g., `pyproject.toml`, `Cargo.toml`, `bunfig.toml`, `.config/tombi.toml`) regardless of the project's primary language.
@@ -289,6 +328,28 @@ When using Oxc with Oxlint, execute the lint-fix code action first, followed by 
       "oxfmt",
       "oxlint",
       "typescript-ls",
+    ],
+  },
+}
+```
+
+### YAML
+
+- **When to configure**: Projects containing YAML files where Oxc (`oxfmt`) is adopted as the formatter.
+- **When to omit**: Projects that do not use Oxc for YAML formatting.
+
+```jsonc
+"languages": {
+  "YAML": {
+    "format_on_save": "on",
+    "formatter": {
+      "language_server": {
+        "name": "oxfmt",
+      },
+    },
+    "language_servers": [
+      "oxfmt",
+      "yaml-language-server",
     ],
   },
 }

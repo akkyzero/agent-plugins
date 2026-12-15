@@ -10,7 +10,7 @@ This skill provides a guide for configuring your project with appropriate settin
 
 ## Principles
 
-The following principles define the standard rules and conventions to adhere to when creating and maintaining project configurations:
+The following principles define the standard rules and conventions to adhere to when creating and maintaining project configurations. When a tool's own format, parser, or syntax constraint conflicts with a general principle below, follow the tool-specific reference under `reference/`:
 
 ### Basics
 
@@ -35,7 +35,7 @@ Select the appropriate format based on the configuration's purpose:
 
 - **General configurations**: Prioritize **TOML** as the primary choice for general configuration files.
 - **Sequential execution (CI / CD & Hooks)**: Prioritize **YAML** for workflow definitions, Git hooks, and CI/CD pipelines that execute sequentially.
-- **JSON variants**: Prefer **JSON with Comments (JSONC)** over standard JSON. Do **not** use JSON5 due to limited parser, linter, and editor support.
+- **JSON variants**: Prefer **JSON with Comments (JSONC)** over standard JSON. Do **not** use JSON5 due to limited parser, linter, and editor support. Use strict standard JSON (without comments or trailing commas) whenever required by a tool or specification (e.g., `package.json`, `.swift-format`, `.commitlintrc.json`).
 
 ### JSON Schema
 
@@ -70,7 +70,8 @@ If a schema is hosted on an official website or repository, use the official URL
 
 When specifying file or directory paths in configuration files:
 
-- **Prefix relative paths with `./`**: Prefix relative paths with `./` in principle (e.g., `./src` instead of `src`).
+- **Prefix relative paths with `./`**: Prefix relative file and directory paths with `./` in principle (e.g., `./src` instead of `src`).
+- **Omit `./` for glob patterns**: Omit the leading `./` in glob patterns (e.g., `*.toml`, `**/*.lock`, `.vscode/*.json`, `.github/workflows/*.yml`) and in configuration fields whose tool specification does not support `./`-prefixed patterns.
 
 ### Shell Commands
 
@@ -79,7 +80,7 @@ When writing commands for Git hooks, CI/CD workflows, or command examples:
 - **Use short aliases/abbreviations**: Use abbreviated forms for subcommands and commands (e.g., `bun i` instead of `bun install`).
 - **Combine short options**: Group single-character flags together whenever possible (e.g., `tar -xf ...` instead of `tar -x -f ...`).
 - **Bind option values with `=`**: Connect options to their arguments using `=` whenever supported (e.g., `-f=...` instead of `-f ...`).
-- **Run local packages via the project package runner**: Whenever a CLI tool is distributed on the project's ecosystem registry (e.g., npm or PyPI), install it as a project-local development dependency and execute it through the ecosystem's local package runner (`bun run -b <cmd>` for Bun/npm, `uv run <cmd>` for uv/PyPI) rather than ephemeral runners (`bunx`, `npx`, `uvx`) or bare binary names, even if a global binary is present in the environment. Invoke commands directly only when the tool is not distributed on the ecosystem's registry or when the language lacks a project-local CLI package execution concept (e.g., Rust, Swift).
+- **Run local packages via the project package runner**: Whenever a CLI tool is distributed on the project's ecosystem registry (e.g., npm or PyPI), install it as a project-local development dependency and execute it through the ecosystem's local package runner (`bun run -b <cmd>` for Bun/npm, `uv run <cmd>` for uv/PyPI) rather than ephemeral runners (`bunx`, `npx`, `uvx`) or bare binary names, even if a global binary is present in the environment. Invoke commands directly only when the tool is not distributed on the ecosystem's registry, when the language lacks a project-local CLI package execution concept (e.g., Rust, Swift), or inside `package.json` `"scripts"` (e.g., `postinstall`), where local package binaries are already on `PATH`.
 
 ### Dependencies
 
@@ -194,7 +195,7 @@ Apply baseline configurations to all projects regardless of the technology stack
 - **[Visual Studio Code](reference/editor/vscode/index.md)**: Configures workspace settings and recommended extensions in `.vscode/`.
 - **[Zed](reference/editor/zed.md)**: Configures workspace settings and language server integrations in `.zed/settings.json`.
 - **[Git Ignore](reference/git/gitignore.md)**: Configures version control ignore patterns in `.gitignore`.
-- **[AGENTS.md](reference/agents/agents-md/index.md)**: Configures AI agent guidelines and instructions in `AGENTS.md`.
+- **[AGENTS.md](reference/agents/agents-md/index.md)**: Creates the initial `AGENTS.md` skeleton for project guidelines and instructions (finalize project structure and concrete verification commands after completing language-specific and task configurations).
 
 ### Language-Specific Configurations
 
@@ -202,11 +203,11 @@ After applying baseline configurations, apply language-specific configurations m
 
 - **Rust**: Refer to [Rust Reference](reference/rust/index.md) for configuring [Cargo](reference/rust/cargo.md) and related Rust tooling.
 - **Swift**: Configure Swift formatting and linting rules in `.swift-format` ([Swift Format](reference/swift/swift-format.md)).
-- **TypeScript**: Refer to [TypeScript Reference](reference/typescript/index.md) for configuring [package.json](reference/typescript/package.md), [Bun](reference/typescript/bun.md), [TSConfig](reference/typescript/tsconfig/index.md), [Oxfmt](reference/typescript/oxfmt.md), [Oxlint](reference/typescript/oxlint/index.md), [Fallow](reference/typescript/fallow.md), [Lefthook](reference/git/lefthook.md), [commitlint](reference/typescript/commitlint.md), and related TypeScript tooling.
+- **TypeScript**: Refer to [TypeScript Reference](reference/typescript/index.md) for configuring [package.json](reference/typescript/package.md), [Bun](reference/typescript/bun.md), [TSConfig](reference/typescript/tsconfig/index.md), [Oxfmt](reference/typescript/oxfmt.md), [Oxlint](reference/typescript/oxlint/index.md), [Fallow](reference/typescript/fallow.md), [Tombi](reference/toml/tombi.md) (dependency installation), [Lefthook](reference/git/lefthook.md), [commitlint](reference/typescript/commitlint.md), and related TypeScript tooling.
 
 ### Task & Automation Configurations
 
-After configuring individual tools, configure CI/CD workflows and populate the concrete commands and jobs for Git hooks and CI/CD pipelines from the dedicated task definitions:
+After configuring individual tools, configure CI/CD workflows, populate the concrete commands and jobs for Git hooks and CI/CD pipelines from the dedicated task definitions, and finalize `AGENTS.md` with the resulting project structure and verification commands:
 
 - **[GitHub Actions](reference/ci-cd/github-actions/index.md)**: Configures CI/CD workflow files in `.github/workflows/*.yml`.
 - **[Renovate](reference/ci-cd/renovate.md)**: Configures automated dependency updates in `.renovaterc.jsonc`.
